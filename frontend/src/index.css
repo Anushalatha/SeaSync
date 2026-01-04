@@ -1,0 +1,201 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Marine Data Platform Design System - Ocean themed with beautiful gradients and marine colors */
+
+@layer base {
+  :root {
+    /* Ocean Theme Colors */
+    --background: 210 100% 99%;
+    --foreground: 216 100% 8%;
+
+    --card: 210 100% 98%;
+    --card-foreground: 216 100% 12%;
+
+    --popover: 210 100% 98%;
+    --popover-foreground: 216 100% 12%;
+
+    /* Marine Primary - Deep Ocean Blue */
+    --primary: 216 100% 15%;
+    --primary-foreground: 210 100% 98%;
+
+    /* Ocean Secondary - Coral/Teal */
+    --secondary: 190 85% 92%;
+    --secondary-foreground: 216 100% 15%;
+
+    /* Muted Ocean Tones */
+    --muted: 210 85% 95%;
+    --muted-foreground: 216 50% 45%;
+
+    /* Accent - Vibrant Teal */
+    --accent: 186 100% 42%;
+    --accent-foreground: 210 100% 98%;
+
+    /* Marine Alert Colors */
+    --destructive: 0 85% 55%;
+    --destructive-foreground: 210 100% 98%;
+
+    --success: 142 85% 45%;
+    --success-foreground: 210 100% 98%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 216 100% 8%;
+
+    --border: 210 60% 88%;
+    --input: 210 60% 92%;
+    --ring: 186 100% 42%;
+
+    --radius: 0.75rem;
+
+    /* Marine Gradients */
+    --gradient-ocean: linear-gradient(135deg, hsl(216 100% 15%) 0%, hsl(186 100% 42%) 100%);
+    --gradient-coral: linear-gradient(135deg, hsl(186 100% 42%) 0%, hsl(142 85% 45%) 100%);
+    --gradient-deep: linear-gradient(180deg, hsl(216 100% 8%) 0%, hsl(216 100% 15%) 100%);
+    --gradient-surface: linear-gradient(180deg, hsl(210 100% 99%) 0%, hsl(210 85% 95%) 100%);
+    
+    /* Shadows with marine depth */
+    --shadow-ocean: 0 20px 50px -10px hsl(216 100% 15% / 0.3);
+    --shadow-wave: 0 10px 30px -5px hsl(186 100% 42% / 0.2);
+    --shadow-depth: 0 25px 60px -15px hsl(216 100% 8% / 0.4);
+
+    /* Animations */
+    --transition-wave: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark Ocean Theme */
+    --background: 216 100% 3%;
+    --foreground: 210 100% 95%;
+
+    --card: 216 100% 5%;
+    --card-foreground: 210 100% 90%;
+
+    --popover: 216 100% 5%;
+    --popover-foreground: 210 100% 90%;
+
+    --primary: 186 100% 50%;
+    --primary-foreground: 216 100% 8%;
+
+    --secondary: 216 50% 12%;
+    --secondary-foreground: 210 100% 90%;
+
+    --muted: 216 50% 8%;
+    --muted-foreground: 210 50% 65%;
+
+    --accent: 186 100% 45%;
+    --accent-foreground: 216 100% 8%;
+
+    --destructive: 0 85% 60%;
+    --destructive-foreground: 210 100% 95%;
+
+    --success: 142 85% 50%;
+    --success-foreground: 216 100% 8%;
+
+    --warning: 38 92% 55%;
+    --warning-foreground: 216 100% 8%;
+
+    --border: 216 30% 15%;
+    --input: 216 30% 12%;
+    --ring: 186 100% 50%;
+
+    /* Dark Marine Gradients */
+    --gradient-ocean: linear-gradient(135deg, hsl(216 100% 8%) 0%, hsl(186 100% 25%) 100%);
+    --gradient-coral: linear-gradient(135deg, hsl(186 100% 25%) 0%, hsl(142 85% 25%) 100%);
+    --gradient-deep: linear-gradient(180deg, hsl(216 100% 3%) 0%, hsl(216 100% 8%) 100%);
+    --gradient-surface: linear-gradient(180deg, hsl(216 100% 5%) 0%, hsl(216 50% 8%) 100%);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Marine specific utility classes */
+  .bg-gradient-ocean {
+    background: var(--gradient-ocean);
+  }
+
+  .bg-gradient-coral {
+    background: var(--gradient-coral);
+  }
+
+  .bg-gradient-deep {
+    background: var(--gradient-deep);
+  }
+
+  .bg-gradient-surface {
+    background: var(--gradient-surface);
+  }
+
+  .shadow-ocean {
+    box-shadow: var(--shadow-ocean);
+  }
+
+  .shadow-wave {
+    box-shadow: var(--shadow-wave);
+  }
+
+  .shadow-depth {
+    box-shadow: var(--shadow-depth);
+  }
+
+  .transition-wave {
+    transition: var(--transition-wave);
+  }
+
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+
+  /* Marine animations */
+  @keyframes wave {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(2deg); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+  }
+
+  @keyframes ripple {
+    0% { transform: scale(0.8); opacity: 1; }
+    100% { transform: scale(2.5); opacity: 0; }
+  }
+
+  .animate-wave {
+    animation: wave 3s ease-in-out infinite;
+  }
+
+  .animate-float {
+    animation: float 2s ease-in-out infinite;
+  }
+
+  .animate-ripple {
+    animation: ripple 1.5s ease-out infinite;
+  }
+}
